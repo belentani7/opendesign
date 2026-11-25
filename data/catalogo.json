@@ -5,6 +5,19 @@
   "reglas_oficiales_ok": 40,
   "estado": "estructurado",
   "producto_completo": false,
-  "generado": "2026-11-10T19:10:41.076396+00:00",
-  "motor": "repo_forge.py"
+  "generado": "2026-11-14T19:10:41.097878+00:00",
+  "motor": "repo_forge.py",
+  "nombre": "opendesign",
+  "medido": {
+    "shell_index_html_bytes": 34504,
+    "manifest_json_bytes": 2793,
+    "manifest_js_bytes": 2956,
+    "sitemap_xml_bytes": 914,
+    "articulos_indexados": 7,
+    "articulos_mockups_design_systems_bytes": 87928,
+    "assets_app_js_bytes": 50697,
+    "validar_principal": "npm run verify → 84/84 tests pass",
+    "doctor": "0 fallos en scripts/doctor.py",
+    "fecha_medida": "2026-11-25"
+  }
 }

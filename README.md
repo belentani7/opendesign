@@ -171,6 +171,9 @@ Issues and pull requests are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md) 
 conventions and the review checklist. Please read the
 [Code of Conduct](CODE_OF_CONDUCT.md) and [SECURITY.md](SECURITY.md).
 
+For the product scope and roadmap gates, consult the product brief
+[`plataforma/FICHA.md`](plataforma/FICHA.md).
+
 ## License
 
 MIT © [Pedro Belentani (belentani7)](https://github.com/belentani7) — see [LICENSE](LICENSE).
