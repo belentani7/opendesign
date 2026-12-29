@@ -218,3 +218,27 @@ test('DEVICES covers the advertised viewports', () => {
   );
   assert.equal(DEVICES.find((d) => d.id === 'mobile').w, 390);
 });
+
+test('safeUrl rejects network-path links, including browser-normalised backslashes', () => {
+  assert.equal(safeUrl('//tracker.example/path'), '#');
+  assert.equal(safeUrl('\\\\tracker.example/path'), '#');
+  assert.equal(safeUrl('/\\tracker.example/path'), '#');
+  assert.equal(safeUrl('\\/tracker.example/path'), '#');
+  assert.equal(safeUrl('/local/path'), '/local/path');
+  assert.equal(safeUrl('https://example.com'), 'https://example.com');
+});
+
+test('Markdown images cannot make implicit third-party requests', () => {
+  const html = renderMarkdown('![remote](https://tracker.example/pixel) ![scheme-relative](//tracker.example/pixel) ![local](./images/logo.png) [external](https://example.com)');
+  assert.equal((html.match(/<img alt=/g) || []).length, 3);
+  assert.equal((html.match(/src="#"/g) || []).length, 2, html);
+  assert.match(html, /<img alt="local" src="\.\/images\/logo\.png">/);
+  assert.match(html, /<a href="https:\/\/example\.com">external<\/a>/);
+});
+
+
+test('safe URL blocks disguised control-character schemes', () => {
+  assert.equal(safeUrl('java\nscript:alert(1)'), '#');
+  assert.equal(safeUrl('java\tscript:alert(1)'), '#');
+  assert.equal(safeUrl('https://example.com/\u0000bad'), '#');
+});
