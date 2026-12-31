@@ -1,49 +1,41 @@
-# Security Policy
+# Security policy
 
-## Reporting a Vulnerability
+## Supported versions
 
-Please report security vulnerabilities via email to belentani7pedro@gmail.com.
+Only the code on the default branch of this repository receives security
+fixes. Historical commits, forks and copies hosted elsewhere are unsupported
+and unauthorised.
 
-## Code Scanning
+## Reporting a vulnerability
 
-This project uses GitHub CodeQL for automated security scanning. All security issues detected by CodeQL will be addressed with priority.
+Do not open a public issue. Use GitHub private vulnerability reporting:
 
-## Dependabot
+    Security -> Advisories -> Report a vulnerability
 
-Dependabot alerts security vulnerabilities in dependencies. Dependabot security updates will be accepted via Pull Request.
+Include the affected file or endpoint, a reproduction, the impact you believe
+it has, and any proof of concept. Encrypt or redact real customer data.
 
-## Secret Protection
+You can expect an acknowledgement within 72 hours and a remediation plan
+within 10 working days for confirmed issues.
 
-GitHub Secret Protection scans for hardcoded secrets. Do not commit API keys, tokens, or passwords to this repository.
+## Scope
 
-## Advanced Security
+In scope: authentication and authorisation flaws, injection, server-side
+request forgery, secrets exposure, broken access control, unsafe deserialisation,
+dependency vulnerabilities reachable from production code, and privacy defects
+that expose end-user data.
 
-Enable GitHub Advanced Security for:
-- Dependabot alerts
-- CodeQL analysis
-- Secret scanning
-- Push protection
+Out of scope: automated scanner output without a working proof of concept,
+missing security headers on non-production deployments, social engineering, and
+denial of service through volumetric traffic.
 
-<!-- repo-forge:security:inicio -->
-# Seguridad
+## Commitment
 
-## Reportar una vulnerabilidad
+No legal action will be taken against researchers who act in good faith, stay
+within the scope above, avoid privacy violations and data destruction, and give
+reasonable time to fix the issue before any disclosure.
 
-No abras un issue público. Usa el canal privado de GitHub Security del repositorio.
-Incluye: versión o commit, pasos para reproducir, impacto y, si puedes, una corrección.
+## Disclosure
 
-## Qué se considera vulnerabilidad
-
-- Ejecución de código o comandos no previstos.
-- Lectura o escritura de archivos fuera del alcance declarado.
-- Exposición de credenciales en logs, informes o manifiestos.
-- Dependencia con CVE conocido en una ruta ejecutable.
-
-## Reglas del proyecto
-
-- Ningún secreto se escribe en disco, en un log ni en un informe.
-- Toda operación de escritura requiere `--apply` explícito.
-- Las operaciones destructivas están bloqueadas por diseño.
-
-<!-- repo-forge:security -->
-<!-- repo-forge:security:fin -->
+Confirmed vulnerabilities are documented in the repository advisory and, where
+relevant, in CHANGELOG.md. Credit is given unless anonymity is requested.
